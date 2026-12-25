@@ -2,7 +2,7 @@ name: "@org/development"
 
 services:
   postgres:
-    image: postgres:17-alpine
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     volumes:
       - ../../.dockerVolume/postgres:/var/lib/postgresql/data
     environment:
@@ -20,7 +20,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: valkey/valkey:7
+    image: valkey/valkey:7@sha256:fd26a2686a580141c4573552866917d901a8e7c33c85feab017e38ed705acf16
     volumes:
       - ../../.dockerVolume/valkey:/data
     environment:
@@ -74,7 +74,7 @@ services:
       exit 0;"
 
   inbucket:
-    image: inbucket/inbucket
+    image: inbucket/inbucket@sha256:48063d73be66889d95c43a6ee18ed5db08e3ad01196d8f7aa1e7f1e6e4625d93
     ports:
       # WEB
       - ${INBUCKET_WEB_PORT:-30180}:9000
